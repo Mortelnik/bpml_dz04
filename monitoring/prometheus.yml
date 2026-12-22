@@ -1,0 +1,23 @@
+# Основная конфигурация Prometheus: опрос экспортера модели и проверка правил каждые 15 секунд
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+# Файл с правилами алертов по F1, дрифту данных и метрикам справедливости
+rule_files:
+  - "alert_rules.yml"
+
+# Отправка активных алертов в Alertmanager
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - "alertmanager:9093"
+
+# Сбор метрик с Python-сервиса мониторинга
+scrape_configs:
+  - job_name: "credit_g_ml_monitor"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets:
+          - "ml-monitor:8000"

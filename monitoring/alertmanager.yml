@@ -1,0 +1,17 @@
+# Конфигурация Alertmanager: группировка уведомлений и отправка на webhook сервиса мониторинга
+global:
+  resolve_timeout: 5m
+
+route:
+  group_by: ["alertname", "service"]
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 1h
+  receiver: "ml-monitor-webhook"
+
+receivers:
+  - name: "ml-monitor-webhook"
+    webhook_configs:
+      # Встроенный приёмник уведомлений внутри контейнера ml-monitor (с доставкой resolved-событий)
+      - url: "http://ml-monitor:8000/alerts/webhook"
+        send_resolved: true

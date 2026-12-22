@@ -1,0 +1,587 @@
+{
+  "dataset": {
+    "name": "credit-g (OpenML v1)",
+    "reference_rows": 700,
+    "current_rows": 300
+  },
+  "model_quality": {
+    "reference": {
+      "f1": 0.9530469530469531,
+      "precision": 0.9334637964774951,
+      "recall": 0.9734693877551021,
+      "accuracy": 0.9328571428571428,
+      "roc_auc": 0.9809718172983479,
+      "positive_target_rate": 0.7,
+      "predicted_positive_rate": 0.73,
+      "sample_size": 700
+    },
+    "current_clean": {
+      "f1": 0.8333333333333334,
+      "precision": 0.7905982905982906,
+      "recall": 0.8809523809523809,
+      "accuracy": 0.7533333333333333,
+      "roc_auc": 0.7820634920634921,
+      "positive_target_rate": 0.7,
+      "predicted_positive_rate": 0.78,
+      "sample_size": 300
+    },
+    "current_drifted": {
+      "f1": 0.5411764705882353,
+      "precision": 0.39148936170212767,
+      "recall": 0.8761904761904762,
+      "accuracy": 0.48,
+      "roc_auc": 0.6483028083028083,
+      "positive_target_rate": 0.35,
+      "predicted_positive_rate": 0.7833333333333333,
+      "sample_size": 300
+    }
+  },
+  "evidently_drift": {
+    "clean": {
+      "dataset_drift_detected": false,
+      "drifted_columns_count": 0,
+      "drifted_columns_share": 0.0,
+      "drifted_columns": [],
+      "age_drift_detected": false,
+      "target_drift_detected": false,
+      "age_mean_reference": 35.402857142857144,
+      "age_mean_current": 35.88,
+      "target_good_share_reference": 0.7,
+      "target_good_share_current": 0.7,
+      "column_results": {
+        "duration": {
+          "column": "duration",
+          "drift_score": 0.07712995524716924,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "credit_amount": {
+          "column": "credit_amount",
+          "drift_score": 0.014529704933932474,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "installment_commitment": {
+          "column": "installment_commitment",
+          "drift_score": 0.004497509995487281,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "residence_since": {
+          "column": "residence_since",
+          "drift_score": 0.007668886446291569,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "age": {
+          "column": "age",
+          "drift_score": 0.02318427996495359,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": 0.9489142351930089
+        },
+        "existing_credits": {
+          "column": "existing_credits",
+          "drift_score": 0.014331066707195568,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "num_dependents": {
+          "column": "num_dependents",
+          "drift_score": 0.005398764742713908,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "checking_status": {
+          "column": "checking_status",
+          "drift_score": 0.015851848002201747,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "credit_history": {
+          "column": "credit_history",
+          "drift_score": 0.028955753701518074,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "purpose": {
+          "column": "purpose",
+          "drift_score": 0.026148946092412646,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "savings_status": {
+          "column": "savings_status",
+          "drift_score": 0.03241002791670883,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "employment": {
+          "column": "employment",
+          "drift_score": 0.015780013408631232,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "personal_status": {
+          "column": "personal_status",
+          "drift_score": 0.002665107606204638,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "other_parties": {
+          "column": "other_parties",
+          "drift_score": 0.028422981909534233,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "property_magnitude": {
+          "column": "property_magnitude",
+          "drift_score": 0.019539690068683082,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "other_payment_plans": {
+          "column": "other_payment_plans",
+          "drift_score": 0.003082570947670496,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "housing": {
+          "column": "housing",
+          "drift_score": 0.002655515740074225,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "job": {
+          "column": "job",
+          "drift_score": 0.007357784480106192,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "own_telephone": {
+          "column": "own_telephone",
+          "drift_score": 0.0007368357156673242,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "foreign_worker": {
+          "column": "foreign_worker",
+          "drift_score": 0.002204057790734167,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "sex": {
+          "column": "sex",
+          "drift_score": 0.0009494400928894581,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": 0.6544298977668954
+        },
+        "target": {
+          "column": "target",
+          "drift_score": 0.0,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": 1.0
+        }
+      },
+      "evidently_f1": 0.8333333333333334,
+      "html_report_path": "/app/artifacts/evidently_clean_report.html",
+      "json_report_path": "/app/artifacts/evidently_clean_report.json"
+    },
+    "drifted": {
+      "dataset_drift_detected": true,
+      "drifted_columns_count": 2,
+      "drifted_columns_share": 0.09090909090909091,
+      "drifted_columns": [
+        "age",
+        "target"
+      ],
+      "age_drift_detected": true,
+      "target_drift_detected": true,
+      "age_mean_reference": 35.402857142857144,
+      "age_mean_current": 40.88,
+      "target_good_share_reference": 0.7,
+      "target_good_share_current": 0.35,
+      "column_results": {
+        "duration": {
+          "column": "duration",
+          "drift_score": 0.07712995524716924,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "credit_amount": {
+          "column": "credit_amount",
+          "drift_score": 0.014529704933932474,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "installment_commitment": {
+          "column": "installment_commitment",
+          "drift_score": 0.004497509995487281,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "residence_since": {
+          "column": "residence_since",
+          "drift_score": 0.007668886446291569,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "age": {
+          "column": "age",
+          "drift_score": 0.5644599263936355,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": true,
+          "stattest_pvalue": 1.1319581245742013e-10
+        },
+        "existing_credits": {
+          "column": "existing_credits",
+          "drift_score": 0.014331066707195568,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "num_dependents": {
+          "column": "num_dependents",
+          "drift_score": 0.005398764742713908,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "checking_status": {
+          "column": "checking_status",
+          "drift_score": 0.015851848002201747,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "credit_history": {
+          "column": "credit_history",
+          "drift_score": 0.028955753701518074,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "purpose": {
+          "column": "purpose",
+          "drift_score": 0.026148946092412646,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "savings_status": {
+          "column": "savings_status",
+          "drift_score": 0.03241002791670883,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "employment": {
+          "column": "employment",
+          "drift_score": 0.015780013408631232,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "personal_status": {
+          "column": "personal_status",
+          "drift_score": 0.002665107606204638,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "other_parties": {
+          "column": "other_parties",
+          "drift_score": 0.028422981909534233,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "property_magnitude": {
+          "column": "property_magnitude",
+          "drift_score": 0.019539690068683082,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "other_payment_plans": {
+          "column": "other_payment_plans",
+          "drift_score": 0.003082570947670496,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "housing": {
+          "column": "housing",
+          "drift_score": 0.002655515740074225,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "job": {
+          "column": "job",
+          "drift_score": 0.007357784480106192,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "own_telephone": {
+          "column": "own_telephone",
+          "drift_score": 0.0007368357156673242,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "foreign_worker": {
+          "column": "foreign_worker",
+          "drift_score": 0.002204057790734167,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": null
+        },
+        "sex": {
+          "column": "sex",
+          "drift_score": 0.0009494400928894581,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": false,
+          "stattest_pvalue": 0.6544298977668954
+        },
+        "target": {
+          "column": "target",
+          "drift_score": 0.5132179740776994,
+          "method": "psi",
+          "threshold": 0.1,
+          "drift_detected": true,
+          "stattest_pvalue": 0.0
+        }
+      },
+      "evidently_f1": 0.5411764705882353,
+      "html_report_path": "/app/artifacts/evidently_drift_report.html",
+      "json_report_path": "/app/artifacts/evidently_drift_report.json"
+    }
+  },
+  "sex_fairness": {
+    "clean": {
+      "sensitive_attribute": "sex",
+      "by_group": {
+        "female": {
+          "count": 96,
+          "positive_target_rate": 0.65625,
+          "selection_rate": 0.7708333333333334,
+          "accuracy": 0.7604166666666666,
+          "f1": 0.8321167883211679,
+          "precision": 0.7702702702702703,
+          "tpr": 0.9047619047619048,
+          "fpr": 0.5151515151515151
+        },
+        "male": {
+          "count": 204,
+          "positive_target_rate": 0.7205882352941176,
+          "selection_rate": 0.7843137254901961,
+          "accuracy": 0.75,
+          "f1": 0.8338762214983714,
+          "precision": 0.8,
+          "tpr": 0.8707482993197279,
+          "fpr": 0.5614035087719298
+        }
+      },
+      "demographic_parity_difference": 0.013480392156862697,
+      "demographic_parity_ratio": 0.9828125000000001,
+      "equalized_odds_difference": 0.046251993620414655,
+      "equalized_odds_ratio": 0.9176136363636364,
+      "equal_opportunity_difference": 0.03401360544217691,
+      "f1_difference": 0.0017594331772035066,
+      "passes_four_fifths_rule": true
+    },
+    "drifted": {
+      "sensitive_attribute": "sex",
+      "by_group": {
+        "female": {
+          "count": 96,
+          "positive_target_rate": 0.3541666666666667,
+          "selection_rate": 0.7708333333333334,
+          "accuracy": 0.5,
+          "f1": 0.5555555555555556,
+          "precision": 0.40540540540540543,
+          "tpr": 0.8823529411764706,
+          "fpr": 0.7096774193548387
+        },
+        "male": {
+          "count": 204,
+          "positive_target_rate": 0.3480392156862745,
+          "selection_rate": 0.7892156862745098,
+          "accuracy": 0.47058823529411764,
+          "f1": 0.5344827586206896,
+          "precision": 0.38509316770186336,
+          "tpr": 0.8732394366197183,
+          "fpr": 0.7443609022556391
+        }
+      },
+      "demographic_parity_difference": 0.018382352941176405,
+      "demographic_parity_ratio": 0.9767080745341615,
+      "equalized_odds_difference": 0.034683482900800366,
+      "equalized_odds_ratio": 0.953405017921147,
+      "equal_opportunity_difference": 0.009113504556752305,
+      "f1_difference": 0.021072796934865967,
+      "passes_four_fifths_rule": true
+    }
+  },
+  "prometheus_alerts": {
+    "clean": [
+      {
+        "alert": "CreditModelLowF1Score",
+        "expr": "credit_model_current_f1_score < 0.75",
+        "for_duration": "1m",
+        "severity": "critical",
+        "metric_name": "credit_model_current_f1_score",
+        "observed_value": 0.8333333333333334,
+        "threshold": 0.75,
+        "operator": "<",
+        "firing": false,
+        "summary": "F1 модели CatBoost опустился ниже порога 0.75",
+        "description": "Текущее значение F1 составляет 0.8333 при минимально допустимом пороге 0.75. Требуется проверить распределение признаков, свежие метки классов и необходимость переобучения."
+      },
+      {
+        "alert": "CreditModelDataDriftDetected",
+        "expr": "credit_data_drift_detected == 1",
+        "for_duration": "1m",
+        "severity": "warning",
+        "metric_name": "credit_data_drift_detected",
+        "observed_value": 0.0,
+        "threshold": 1.0,
+        "operator": "==",
+        "firing": false,
+        "summary": "Обнаружен дрифт данных или целевого класса (Evidently)",
+        "description": "Индикатор дрифта перешёл в состояние 0: доля смещённых признаков превысила порог. Откройте HTML-отчёт Evidently для анализа сдвигов по колонкам age и target."
+      },
+      {
+        "alert": "CreditModelFairnessViolation",
+        "expr": "credit_fairness_disparate_impact_ratio < 0.80",
+        "for_duration": "2m",
+        "severity": "warning",
+        "metric_name": "credit_fairness_disparate_impact_ratio",
+        "observed_value": 0.9828125000000001,
+        "threshold": 0.8,
+        "operator": "<",
+        "firing": false,
+        "summary": "Нарушение справедливости прогнозов по признаку пола (Disparate Impact < 0.80)",
+        "description": "Коэффициент Disparate Impact по признаку sex снизился до 0.9828 (порог 0.80). Проверьте баланс положительных решений между группами female и male в отчёте Fairlearn."
+      }
+    ],
+    "drifted": [
+      {
+        "alert": "CreditModelLowF1Score",
+        "expr": "credit_model_current_f1_score < 0.75",
+        "for_duration": "1m",
+        "severity": "critical",
+        "metric_name": "credit_model_current_f1_score",
+        "observed_value": 0.5411764705882353,
+        "threshold": 0.75,
+        "operator": "<",
+        "firing": true,
+        "summary": "F1 модели CatBoost опустился ниже порога 0.75",
+        "description": "Текущее значение F1 составляет 0.5412 при минимально допустимом пороге 0.75. Требуется проверить распределение признаков, свежие метки классов и необходимость переобучения."
+      },
+      {
+        "alert": "CreditModelDataDriftDetected",
+        "expr": "credit_data_drift_detected == 1",
+        "for_duration": "1m",
+        "severity": "warning",
+        "metric_name": "credit_data_drift_detected",
+        "observed_value": 1.0,
+        "threshold": 1.0,
+        "operator": "==",
+        "firing": true,
+        "summary": "Обнаружен дрифт данных или целевого класса (Evidently)",
+        "description": "Индикатор дрифта перешёл в состояние 1: доля смещённых признаков превысила порог. Откройте HTML-отчёт Evidently для анализа сдвигов по колонкам age и target."
+      },
+      {
+        "alert": "CreditModelFairnessViolation",
+        "expr": "credit_fairness_disparate_impact_ratio < 0.80",
+        "for_duration": "2m",
+        "severity": "warning",
+        "metric_name": "credit_fairness_disparate_impact_ratio",
+        "observed_value": 0.9767080745341615,
+        "threshold": 0.8,
+        "operator": "<",
+        "firing": false,
+        "summary": "Нарушение справедливости прогнозов по признаку пола (Disparate Impact < 0.80)",
+        "description": "Коэффициент Disparate Impact по признаку sex снизился до 0.9767 (порог 0.80). Проверьте баланс положительных решений между группами female и male в отчёте Fairlearn."
+      }
+    ]
+  },
+  "files": {
+    "model_cbm": "/app/artifacts/catboost_credit_g.cbm",
+    "evidently_clean_html": "/app/artifacts/evidently_clean_report.html",
+    "evidently_drift_html": "/app/artifacts/evidently_drift_report.html",
+    "prometheus_snapshot": "/app/artifacts/metrics.prom",
+    "summary_json": "/app/artifacts/monitoring_summary.json"
+  }
+}

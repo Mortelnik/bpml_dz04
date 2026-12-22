@@ -1,0 +1,46 @@
+# Правила алертов для мониторинга модели кредитного скоринга (CatBoost / credit-g)
+groups:
+  - name: credit_g_ml_monitoring
+    interval: 15s
+    rules:
+      # Критическая просадка качества классификации ниже рабочего порога F1 = 0.75
+      - alert: CreditModelLowF1Score
+        expr: credit_model_current_f1_score < 0.75
+        for: 1m
+        labels:
+          severity: critical
+          service: credit-scoring
+          model: catboost
+        annotations:
+          summary: "F1 модели CatBoost опустился ниже порога 0.75"
+          description: >-
+            Текущее значение F1 составляет {{ printf "%.4f" $value }} при минимально допустимом пороге 0.75.
+            Требуется проверить распределение признаков, свежие метки классов и необходимость переобучения.
+
+      # Статистически значимый сдвиг распределения признаков или целевой переменной по отчёту Evidently
+      - alert: CreditModelDataDriftDetected
+        expr: credit_data_drift_detected == 1
+        for: 1m
+        labels:
+          severity: warning
+          service: credit-scoring
+          model: catboost
+        annotations:
+          summary: "Обнаружен дрифт данных или целевого класса (Evidently)"
+          description: >-
+            Индикатор дрифта перешёл в состояние {{ printf "%.0f" $value }}: доля смещённых признаков превысила порог.
+            Откройте HTML-отчёт Evidently для анализа сдвигов по колонкам age и target.
+
+      # Контроль справедливости модели по полу (правило четырёх пятых: Disparate Impact >= 0.80)
+      - alert: CreditModelFairnessViolation
+        expr: credit_fairness_disparate_impact_ratio < 0.80
+        for: 2m
+        labels:
+          severity: warning
+          service: credit-scoring
+          model: catboost
+        annotations:
+          summary: "Нарушение справедливости прогнозов по признаку пола (Disparate Impact < 0.80)"
+          description: >-
+            Коэффициент Disparate Impact по признаку sex снизился до {{ printf "%.4f" $value }} (порог 0.80).
+            Проверьте баланс положительных решений между группами female и male в отчёте Fairlearn.

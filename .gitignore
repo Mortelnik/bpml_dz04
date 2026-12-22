@@ -1,0 +1,17 @@
+# Служебные файлы Python и сборки
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Виртуальное окружение
+.venv
+
+# Локальный кеш OpenML, логи обучения и временные папки тестов
+data/openml_cache/
+catboost_info/
+.pytest_cache/
+.pytest_tmp/
+docs/

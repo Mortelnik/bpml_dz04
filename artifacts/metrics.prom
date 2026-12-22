@@ -1,0 +1,56 @@
+# HELP credit_model_current_f1_score Текущее значение F1 модели CatBoost на активном потоке данных
+# TYPE credit_model_current_f1_score gauge
+credit_model_current_f1_score{model="catboost"} 0.5411764705882353
+# HELP credit_model_f1_score Значение F1 по выборкам (reference, clean, drifted)
+# TYPE credit_model_f1_score gauge
+credit_model_f1_score{model="catboost",split="reference"} 0.9530469530469531
+credit_model_f1_score{model="catboost",split="clean"} 0.8333333333333334
+credit_model_f1_score{model="catboost",split="drifted"} 0.5411764705882353
+# HELP credit_model_precision Точность положительного класса (Precision) по выборкам
+# TYPE credit_model_precision gauge
+credit_model_precision{model="catboost",split="reference"} 0.9334637964774951
+credit_model_precision{model="catboost",split="clean"} 0.7905982905982906
+credit_model_precision{model="catboost",split="drifted"} 0.39148936170212767
+# HELP credit_model_recall Полнота положительного класса (Recall) по выборкам
+# TYPE credit_model_recall gauge
+credit_model_recall{model="catboost",split="reference"} 0.9734693877551021
+credit_model_recall{model="catboost",split="clean"} 0.8809523809523809
+credit_model_recall{model="catboost",split="drifted"} 0.8761904761904762
+# HELP credit_model_roc_auc Площадь под ROC-кривой (ROC-AUC) по выборкам
+# TYPE credit_model_roc_auc gauge
+credit_model_roc_auc{model="catboost",split="reference"} 0.9809718172983479
+credit_model_roc_auc{model="catboost",split="clean"} 0.7820634920634921
+credit_model_roc_auc{model="catboost",split="drifted"} 0.6483028083028083
+# HELP credit_data_drift_detected Флаг обнаружения дрифта датасета в Evidently (1 - обнаружен, 0 - нет)
+# TYPE credit_data_drift_detected gauge
+credit_data_drift_detected{model="catboost"} 1.0
+# HELP credit_drifted_columns_count Количество признаков со статистически значимым сдвигом на активном батче
+# TYPE credit_drifted_columns_count gauge
+credit_drifted_columns_count{model="catboost"} 2.0
+# HELP credit_drifted_columns_share Доля признаков со сдвигом распределения на активном батче
+# TYPE credit_drifted_columns_share gauge
+credit_drifted_columns_share{model="catboost"} 0.09090909090909091
+# HELP credit_column_drift_psi Индекс стабильности популяции (PSI) по отдельным признакам и таргету
+# TYPE credit_column_drift_psi gauge
+credit_column_drift_psi{column="age",model="catboost"} 0.5644599263936355
+credit_column_drift_psi{column="target",model="catboost"} 0.5132179740776994
+credit_column_drift_psi{column="sex",model="catboost"} 0.0009494400928894581
+credit_column_drift_psi{column="duration",model="catboost"} 0.07712995524716924
+credit_column_drift_psi{column="credit_amount",model="catboost"} 0.014529704933932474
+# HELP credit_fairness_demographic_parity_diff Разница долей положительных решений между группами пола (Demographic Parity Diff)
+# TYPE credit_fairness_demographic_parity_diff gauge
+credit_fairness_demographic_parity_diff{model="catboost"} 0.018382352941176405
+# HELP credit_fairness_disparate_impact_ratio Отношение долей положительных решений по полу (Disparate Impact Ratio)
+# TYPE credit_fairness_disparate_impact_ratio gauge
+credit_fairness_disparate_impact_ratio{model="catboost"} 0.9767080745341615
+# HELP credit_fairness_equalized_odds_diff Максимальное расхождение TPR/FPR между группами пола (Equalized Odds Diff)
+# TYPE credit_fairness_equalized_odds_diff gauge
+credit_fairness_equalized_odds_diff{model="catboost"} 0.034683482900800366
+# HELP credit_fairness_group_f1_score Значение F1 внутри демографических групп по признаку пола
+# TYPE credit_fairness_group_f1_score gauge
+credit_fairness_group_f1_score{model="catboost",sex="female"} 0.5555555555555556
+credit_fairness_group_f1_score{model="catboost",sex="male"} 0.5344827586206896
+# HELP credit_fairness_group_selection_rate Доля одобрений (Selection Rate) внутри групп по признаку пола
+# TYPE credit_fairness_group_selection_rate gauge
+credit_fairness_group_selection_rate{model="catboost",sex="female"} 0.7708333333333334
+credit_fairness_group_selection_rate{model="catboost",sex="male"} 0.7892156862745098
